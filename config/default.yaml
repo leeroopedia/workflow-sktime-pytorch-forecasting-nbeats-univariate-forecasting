@@ -1,0 +1,67 @@
+# N-BEATS Univariate Forecasting - Default Configuration
+# ======================================================
+# This config defines hyperparameters for training an N-BEATS model
+# on synthetic autoregressive data. Adjust values for your own dataset.
+
+# --- Data Generation ---
+data:
+  # Number of independent time series to generate
+  n_series: 100
+  # Length of each time series (number of timesteps)
+  timesteps: 400
+  # Normalized seasonal frequency (frequency = seasonality / timesteps)
+  seasonality: 10.0
+  # Gaussian noise level added to synthetic data
+  noise: 0.1
+  # Random seed for reproducibility
+  seed: 213
+
+# --- Dataset Configuration ---
+dataset:
+  # Number of past timesteps the model sees (lookback window)
+  context_length: 150
+  # Number of future timesteps the model predicts (forecast horizon)
+  prediction_length: 20
+  # Batch size for DataLoaders
+  batch_size: 128
+  # Number of DataLoader worker processes
+  num_workers: 2
+
+# --- Model Architecture ---
+model:
+  # Stack types: "trend", "seasonality", or "generic"
+  # Interpretable mode: ["trend", "seasonality"]
+  # Generic mode: ["generic", "generic"]
+  stack_types:
+    - "trend"
+    - "seasonality"
+  # Learning rate for the optimizer
+  learning_rate: 0.03
+  # L2 regularization coefficient
+  weight_decay: 0.01
+  # Dropout probability
+  dropout: 0.1
+  # Weight of backcast loss relative to forecast loss (0.0 = no backcast loss)
+  backcast_loss_ratio: 0.0
+
+# --- Trainer Settings ---
+trainer:
+  # Maximum number of training epochs
+  max_epochs: 100
+  # Gradient norm clipping value
+  gradient_clip_val: 0.1
+  # Limit training batches per epoch (useful for fast iteration)
+  limit_train_batches: 15
+  # Accelerator: "auto", "cpu", "gpu", "tpu"
+  accelerator: "auto"
+
+# --- Early Stopping ---
+early_stopping:
+  # Metric to monitor for early stopping
+  monitor: "val_loss"
+  # Minimum improvement to qualify as progress
+  min_delta: 0.0001
+  # Number of epochs with no improvement before stopping
+  patience: 10
+  # "min" or "max" depending on the metric
+  mode: "min"
